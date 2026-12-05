@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: arvore-de-natal-ascii
+    runtime: static
+    rootDir: Arvore de natal
+    buildCommand: pip install -r requirements-build.txt && pygbag --build --title "Árvore de Natal ASCII" .
+    staticPublishPath: ./build/web
+    headers:
+      - path: /*
+        name: Cache-Control
+        value: no-cache
